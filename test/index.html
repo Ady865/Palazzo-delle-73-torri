@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il palazzo delle 73 torri</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts per atmosfera fiabesca ed alta leggibilità -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold-light: #fde68a;
+      --gold-mid: #f59e0b;
+      --gold-dark: #b45309;
+      --parchment: #fffbeb;
+      --ink: #291d12;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #0f172a;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Ottimizzazione dedicata per PC desktop e Digital Board / LIM */
+    :fullscreen,
+    ::backdrop {
+      background-color: #0f172a;
+    }
+
+    @media (min-width: 1280px) {
+      .board-stage {
+        max-width: 72rem;
+      }
+      .board-text-lg {
+        font-size: 1.5rem;
+        line-height: 2.25rem;
+      }
+      .board-btn-touch {
+        min-height: 3.5rem;
+      }
+    }
+
+    .font-title {
+      font-family: 'Cinzel Decorative', cursive, serif;
+    }
+
+    .font-kids {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animazioni fiabesche */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.55), 0 0 36px rgba(251, 191, 36, 0.3); }
+      50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.9), 0 0 55px rgba(245, 158, 11, 0.5); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes letterFlip {
+      0% { transform: rotateY(90deg) scale(0.5); opacity: 0; }
+      60% { transform: rotateY(-12deg) scale(1.15); opacity: 1; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 2.8s infinite ease-in-out;
+    }
+
+    .animate-pop {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: shakeError 0.45s ease-in-out;
+    }
+
+    .animate-letter {
+      animation: letterFlip 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Effetto Pergamena Luminosa */
+    .parchment-card {
+      background: linear-gradient(145deg, rgba(255, 251, 235, 0.95), rgba(254, 243, 199, 0.93));
+      color: var(--ink);
+      border: 3px solid #f59e0b;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(245, 158, 11, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Pannello scuro dorato semi-trasparente per lasciar ammirare gli sfondi */
+    .royal-glass {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.84), rgba(30, 27, 75, 0.86));
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Bottoni 3D giocosi */
+    .btn-gold {
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+      color: #291d12;
+      border: 2px solid #fef3c7;
+      box-shadow: 0 5px 0 #92400e, 0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: all 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #92400e, 0 12px 22px rgba(245, 158, 11, 0.45);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #92400e, 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .btn-wood {
+      background: linear-gradient(180deg, #78350f 0%, #451a03 100%);
+      color: #fef3c7;
+      border: 2px solid #b45309;
+      box-shadow: 0 4px 0 #290e02, 0 6px 14px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+    }
+    .btn-wood:hover:not(:disabled) {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+    .btn-wood:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #290e02;
+    }
+    .btn-wood:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #059669 60%, #047857 100%);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 5px 0 #064e3b, 0 8px 18px rgba(0, 0, 0, 0.4);
+      transition: all 0.15s ease;
+    }
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+    .btn-emerald:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #064e3b;
+    }
+
+    /* Scrollbar carina per pergamena */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(245, 158, 11, 0.15);
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #d97706;
+      border-radius: 10px;
+    }
+
+    /* Canvas coriandoli */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Slider volume verticale discreto sul bordo sinistro */
+    input[type="range"].vertical-volume-slider {
+      writing-mode: vertical-lr;
+      direction: rtl;
+      width: 6px;
+      height: 84px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white antialiased">
+  <!-- MUSICA DI SOTTOFONDO: caricata solo su richiesta (preload="none") -->
+  <audio
+    id="bg-music"
+    loop
+    preload="none"
+    src="https://github.com/Ady865/Palazzo-delle-73-torri/raw/refs/heads/main/Chasing_a_Wisp.mp3"
+  ></audio>
+
+  <!-- Controllo volume verticale discreto sul bordo sinistro (non copre immagini e pulsanti) -->
+  <div
+    id="corner-music-controls"
+    class="fixed left-2 sm:left-3 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1.5 px-1.5 py-2.5 rounded-full bg-slate-950/88 text-amber-300 border border-amber-400/60 shadow-[0_6px_20px_rgba(0,0,0,0.65)] backdrop-blur-md"
+  >
+    <button
+      id="corner-music-toggle"
+      type="button"
+      onclick="handleToggleAudio()"
+      aria-label="Attiva o disattiva musica di sottofondo"
+      title="Musica di sottofondo (Muto / Attivo)"
+      class="w-7 h-7 rounded-full hover:bg-amber-400/15 flex items-center justify-center text-sm transition active:scale-95"
+    >
+      🎵
+    </button>
+    <button
+      type="button"
+      onclick="adjustBgVolume(0.02)"
+      aria-label="Alza volume sottofondo"
+      title="Alza volume sottofondo (+2%)"
+      class="w-6 h-6 rounded-full hover:bg-amber-400/15 font-kids font-bold text-xs flex items-center justify-center transition active:scale-95"
+    >
+      +
+    </button>
+    <input
+      id="bg-volume-slider"
+      type="range"
+      min="0"
+      max="100"
+      step="1"
+      value="8"
+      oninput="setBgVolumePercent(this.value)"
+      aria-label="Regola volume musica di sottofondo"
+      title="Volume musica di sottofondo"
+      class="vertical-volume-slider accent-amber-400"
+    />
+    <button
+      type="button"
+      onclick="adjustBgVolume(-0.02)"
+      aria-label="Abbassa volume sottofondo"
+      title="Abbassa volume sottofondo (-2%)"
+      class="w-6 h-6 rounded-full hover:bg-amber-400/15 font-kids font-bold text-xs flex items-center justify-center transition active:scale-95"
+    >
+      −
+    </button>
+    <span
+      id="bg-volume-label"
+      class="font-mono text-[10px] font-bold text-amber-200 text-center leading-none"
+    >
+      8%
+    </span>
+  </div>
+
+  <!-- Schermata iniziale sopra la prima immagine per sbloccare l'autoplay -->
+  <div
+    id="start-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md transition-opacity duration-300"
+  >
+    <div class="royal-glass w-full max-w-xl rounded-3xl p-6 sm:p-9 text-center animate-pop border-2 border-amber-300/80">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-kids font-bold text-xs sm:text-sm mb-3">
+        <span>🗝️</span> Benvenuti, Custodi delle Chiavi
+      </div>
+      <h1 class="font-title text-2xl sm:text-4xl font-black text-amber-300 drop-shadow mb-3">
+        Il Palazzo delle 73 Torri
+      </h1>
+      <p class="font-kids text-base sm:text-lg text-amber-100/90 leading-relaxed mb-6">
+        Preparatevi a esplorare le torri, aprire le stanze con le chiavi dorate e scoprire la parola segreta.
+      </p>
+      <button
+        type="button"
+        onclick="startGameWithMusic()"
+        class="btn-gold font-kids font-bold px-8 py-4 rounded-2xl text-xl sm:text-2xl inline-flex items-center gap-3"
+      >
+        <span>▶</span> Inizia il gioco
+      </button>
+    </div>
+  </div>
+
+  <!-- Canvas per coriandoli finali -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Container Principale dell'App -->
+  <div id="app" class="relative w-full min-h-dvh flex flex-col justify-between overflow-hidden"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. MOTORE AUDIO SINTETIZZATO (WEB AUDIO API)
+     * Genera suoni magici, scintillii, fanfare, click ed errori senza file esterni
+     * =========================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.bgVolume = 0.08;
+        this.fadeInterval = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      clearFade() {
+        if (this.fadeInterval) {
+          clearInterval(this.fadeInterval);
+          this.fadeInterval = null;
+        }
+      }
+
+      fadeOutBgMusic(durationMs = 3000) {
+        const bgAudio = document.getElementById('bg-music');
+        if (!bgAudio || bgAudio.paused) return;
+        this.clearFade();
+        const startVol = bgAudio.volume;
+        const steps = 30;
+        const stepTime = Math.max(20, Math.floor(durationMs / steps));
+        let currentStep = 0;
+
+        this.fadeInterval = setInterval(() => {
+          currentStep++;
+          const ratio = Math.max(0, 1 - currentStep / steps);
+          bgAudio.volume = Math.max(0, Math.min(1, startVol * ratio));
+          if (currentStep >= steps) {
+            this.clearFade();
+            bgAudio.pause();
+            bgAudio.volume = this.getEffectiveBgVolume(false);
+          }
+        }, stepTime);
+      }
+
+      fadeInBgMusic(durationMs = 3000) {
+        if (this.muted || this.bgVolume <= 0) return;
+        const bgAudio = document.getElementById('bg-music');
+        if (!bgAudio || !bgAudio.getAttribute('src')) return;
+        this.clearFade();
+
+        const targetVol = this.getEffectiveBgVolume(false);
+        if (bgAudio.paused) {
+          bgAudio.volume = 0;
+          bgAudio.play().catch(() => {});
+        }
+        const startVol = bgAudio.volume;
+        const steps = 30;
+        const stepTime = Math.max(20, Math.floor(durationMs / steps));
+        let currentStep = 0;
+
+        this.fadeInterval = setInterval(() => {
+          currentStep++;
+          const ratio = Math.min(1, currentStep / steps);
+          bgAudio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * ratio));
+          if (currentStep >= steps) {
+            this.clearFade();
+            bgAudio.volume = targetVol;
+          }
+        }, stepTime);
+      }
+
+      getEffectiveBgVolume(ducked = false) {
+        const factor = ducked ? 0.62 : 1;
+        return Math.max(0, Math.min(1, this.bgVolume * factor));
+      }
+
+      setVolume(newVolume) {
+        this.clearFade();
+        this.bgVolume = Math.max(0, Math.min(1, Number(newVolume)));
+        const bgAudio = document.getElementById('bg-music');
+        if (bgAudio) {
+          bgAudio.volume = this.getEffectiveBgVolume(false);
+          if (!this.muted && this.bgVolume > 0 && bgAudio.paused && bgAudio.getAttribute('src') && !musicPausedForIntroVideo) {
+            bgAudio.play().catch(() => {});
+          }
+        }
+        if (this.bgVolume === 0 && !this.muted) {
+          this.muted = true;
+          if (bgAudio) bgAudio.pause();
+        } else if (this.bgVolume > 0 && this.muted) {
+          this.muted = false;
+        }
+        syncMusicCornerButton();
+      }
+
+      toggleMute() {
+        this.clearFade();
+        this.muted = !this.muted;
+        const bgAudio = document.getElementById('bg-music');
+        if (!this.muted) {
+          if (this.bgVolume <= 0) {
+            this.bgVolume = 0.08;
+          }
+          this.init();
+          this.playClick();
+          if (bgAudio && bgAudio.getAttribute('src') && !musicPausedForIntroVideo) {
+            bgAudio.volume = this.getEffectiveBgVolume(false);
+            bgAudio.play().catch(() => {});
+          }
+        } else {
+          if (bgAudio) {
+            bgAudio.pause();
+          }
+        }
+        syncMusicCornerButton();
+        return this.muted;
+      }
+
+      setBackgroundDucking(ducked) {
+        const bgAudio = document.getElementById('bg-music');
+        if (!bgAudio || this.muted || bgAudio.paused || this.fadeInterval) return;
+        bgAudio.volume = this.getEffectiveBgVolume(ducked);
+      }
+
+      ensureBgMusic() {
+        if (this.muted || musicPausedForIntroVideo || this.fadeInterval) return;
+        const bgAudio = document.getElementById('bg-music');
+        if (bgAudio && bgAudio.getAttribute('src')) {
+          bgAudio.volume = this.getEffectiveBgVolume(false);
+          if (bgAudio.paused) {
+            bgAudio.play().catch(() => {});
+          }
+        }
+        syncMusicCornerButton();
+      }
+
+      playTone(freq, type, duration, startTime = 0, vol = 0.18) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + startTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      }
+
+      playClick() {
+        this.playTone(660, 'sine', 0.08, 0, 0.12);
+      }
+
+      playKeySparkle() {
+        const notes = [880, 1174.66, 1318.51, 1760];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'sine', 0.25, idx * 0.07, 0.14);
+        });
+      }
+
+      playHint() {
+        this.playTone(523.25, 'triangle', 0.14, 0, 0.15);
+        this.playTone(659.25, 'triangle', 0.22, 0.1, 0.15);
+      }
+
+      playError() {
+        this.playTone(220, 'sawtooth', 0.18, 0, 0.12);
+        this.playTone(185, 'sawtooth', 0.25, 0.14, 0.12);
+      }
+
+      playCorrect() {
+        // Fanfara allegra per stanza superata
+        this.setBackgroundDucking(true);
+        const melody = [
+          { f: 523.25, t: 0, d: 0.16 },     // Do5
+          { f: 659.25, t: 0.12, d: 0.16 },  // Mi5
+          { f: 783.99, t: 0.24, d: 0.16 },  // Sol5
+          { f: 1046.50, t: 0.38, d: 0.45 }  // Do6
+        ];
+        melody.forEach(n => this.playTone(n.f, 'triangle', n.d, n.t, 0.2));
+        setTimeout(() => this.setBackgroundDucking(false), 950);
+      }
+
+      playLetterUnlock() {
+        // Suono cristallino sblocco lettera
+        this.playTone(987.77, 'sine', 0.25, 0, 0.16);
+        this.playTone(1318.51, 'sine', 0.4, 0.1, 0.18);
+      }
+
+      playGrandVictory() {
+        // Grande fanfara finale con accordo gioioso
+        this.setBackgroundDucking(true);
+        const notes = [
+          { f: 523.25, t: 0.0, d: 0.2 },
+          { f: 659.25, t: 0.15, d: 0.2 },
+          { f: 783.99, t: 0.30, d: 0.2 },
+          { f: 1046.50, t: 0.45, d: 0.35 },
+          { f: 783.99, t: 0.72, d: 0.2 },
+          { f: 1046.50, t: 0.90, d: 0.7 },
+          { f: 1318.51, t: 0.90, d: 0.7 },
+          { f: 1567.98, t: 0.90, d: 0.7 }
+        ];
+        notes.forEach(n => this.playTone(n.f, 'triangle', n.d, n.t, 0.18));
+        setTimeout(() => this.setBackgroundDucking(false), 1700);
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    function syncMusicCornerButton() {
+      const btn = document.getElementById('corner-music-toggle');
+      const slider = document.getElementById('bg-volume-slider');
+      const label = document.getElementById('bg-volume-label');
+      const pct = Math.round(sound.bgVolume * 100);
+
+      if (slider) {
+        slider.value = String(sound.muted ? 0 : pct);
+      }
+      if (label) {
+        label.textContent = sound.muted ? 'OFF' : `${pct}%`;
+      }
+      if (!btn) return;
+      if (sound.muted || pct === 0) {
+        btn.textContent = '🔇';
+        btn.title = 'Musica disattivata — clicca per riattivare';
+      } else {
+        btn.textContent = '🎵';
+        btn.title = `Musica attiva (${pct}%) — clicca per disattivare`;
+      }
+    }
+
+    function setBgVolumePercent(percentVal) {
+      const pct = Math.max(0, Math.min(100, Number(percentVal)));
+      sound.setVolume(pct / 100);
+    }
+
+    function adjustBgVolume(delta) {
+      sound.init();
+      const nextVal = Math.max(0, Math.min(1, Number((sound.bgVolume + delta).toFixed(2))));
+      sound.setVolume(nextVal);
+      if (!sound.muted && nextVal > 0) {
+        sound.playClick();
+      }
+    }
+
+    function startGameWithMusic() {
+      sound.muted = false;
+      sound.init();
+      sound.playClick();
+      sound.ensureBgMusic();
+      requestAppFullscreen(false);
+
+      const overlay = document.getElementById('start-overlay');
+      if (overlay) {
+        overlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          overlay.remove();
+        }, 300);
+      }
+      syncMusicCornerButton();
+    }
+
+    /**
+     * =========================================================================
+     * 1B. GESTIONE SCHERMO INTERO (PC & DIGITAL BOARD)
+     * =========================================================================
+     */
+    function isAppFullscreen() {
+      return Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function updateFullscreenButtonUI() {
+      const btn = document.getElementById('hud-fullscreen-btn');
+      if (!btn) return;
+      const active = isAppFullscreen();
+      btn.textContent = active ? '🗗' : '⛶';
+      btn.title = active
+        ? 'Esci da schermo intero (Esc / F)'
+        : 'Apri a schermo intero per PC e Digital Board (F)';
+      btn.setAttribute(
+        'aria-label',
+        active ? 'Esci da schermo intero' : 'Apri a schermo intero'
+      );
+    }
+
+    function requestAppFullscreen(playSound = true) {
+      if (playSound) {
+        sound.playClick();
+      }
+      const target = document.documentElement;
+      if (!isAppFullscreen()) {
+        const req =
+          target.requestFullscreen ||
+          target.webkitRequestFullscreen ||
+          target.msRequestFullscreen;
+        if (req) {
+          try {
+            const res = req.call(target);
+            if (res && typeof res.catch === 'function') {
+              res.catch(() => {});
+            }
+          } catch (_) {}
+        }
+      }
+    }
+
+    function toggleFullscreenMode() {
+      sound.playClick();
+      if (isAppFullscreen()) {
+        const exit =
+          document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.msExitFullscreen;
+        if (exit) {
+          try {
+            const res = exit.call(document);
+            if (res && typeof res.catch === 'function') {
+              res.catch(() => {});
+            }
+          } catch (_) {}
+        }
+      } else {
+        requestAppFullscreen(false);
+      }
+    }
+
+    document.addEventListener('fullscreenchange', updateFullscreenButtonUI);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenButtonUI);
+    document.addEventListener('keydown', (e) => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if ((e.key === 'f' || e.key === 'F') && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+        e.preventDefault();
+        toggleFullscreenMode();
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 2. DATI DEL GIOCO (INTRO, 8 STANZE, FINALI)
+     * =========================================================================
+     */
+    const INTRO_SLIDES = [
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/TITOLO.webp?raw=true',
+        alt: 'Il Palazzo delle 73 Torri - Titolo',
+        nextLabel: "Inizia l'avventura ✨"
+      },
+      {
+        type: 'video',
+        youtubeId: 'S6n_WC9zs2Y',
+        posterBg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/TITOLO.webp?raw=true',
+        title: 'Per iniziare... ascolta e osserva!',
+        nextLabel: 'Avanti ➔'
+      },
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%205.jpg?raw=true',
+        alt: 'Introduzione 5',
+        nextLabel: 'Avanti ➔'
+      },
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%201.jpg?raw=true',
+        alt: 'Introduzione 1',
+        nextLabel: 'Avanti ➔'
+      },
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%202.jpg?raw=true',
+        alt: 'Introduzione 2',
+        nextLabel: 'Avanti ➔'
+      },
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%203.jpg?raw=true',
+        alt: 'Introduzione 3',
+        nextLabel: 'Avanti ➔'
+      },
+      {
+        type: 'image',
+        url: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%204.jpg?raw=true',
+        alt: 'Introduzione 4',
+        nextLabel: 'Entra nella Stanza 1 🗝️'
+      }
+    ];
+
+    const ROOMS = [
+      {
+        id: 1,
+        wing: 'Ala Antica',
+        title: "Stanza 1: Il Portone dell'Ala Antica",
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%201.webp?raw=true',
+        story: `Avete appena varcato il grande portone d'ingresso del Palazzo delle 73 Torri e vi trovate davanti all'accesso dell'Ala Antica. Un viaggiatore con lo zaino in spalla vi viene incontro: "Custodi delle Chiavi, ho bisogno di un consiglio per capire chi è un vero amico e come ci si sostiene nei momenti difficili! Il Signore del Palazzo mi ha lasciato questa chiave, ma io non so dove guardare."`,
+        keyTitle: 'Proverbi 17,17',
+        keySubtitle: 'Ala Antica • Libro dei Proverbi',
+        requestIntro: 'Apri la stanza giusta nella Bibbia, leggi il versetto e trova le due parole che completano il consiglio sul cammino condiviso:',
+        inputs: [
+          { id: 'w1', label: '1ª Parola', placeholder: 'am...', accepted: ['amico'] },
+          { id: 'w2', label: '2ª Parola', placeholder: 'frat...', accepted: ['fratello'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'amico' : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'fratello' : (vals[1]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«L’${formatBlank(v1, solved, !!vals[0])} ama in ogni circostanza, è un ${formatBlank(v2, solved, !!vals[1])} nell’avversità.»`;
+          }
+          return `«Un ${formatBlank(v1, solved, !!vals[0])} vuole bene sempre, è nato per essere un ${formatBlank(v2, solved, !!vals[1])} nella sventura.»`;
+        },
+        hint1: "Guarda nell'indice della Bibbia nell'Ala Antica (Antico Testamento) e cerca la torre che si chiama Proverbi (tra i libri sapienziali, dopo i Salmi). Poi sali al piano 17 (capitolo 17) ed entra nella stanza 17 (versetto 17).",
+        hint2: "Apri il libro dei Proverbi al capitolo 17, cerca il numero piccolo 17 nel testo: la prima parola inizia per am... e la seconda inizia per frat....",
+        letter: 'A',
+        letterPos: '1ª lettera della parola segreta'
+      },
+      {
+        id: 2,
+        wing: 'Ala Antica',
+        title: 'Stanza 2: La Galleria degli Incontri',
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%202.webp?raw=true',
+        story: `Superato il portone, i Custodi delle Chiavi entrano in una luminosa galleria che collega l'Ala Antica al cuore del palazzo. Due viaggiatori hanno appena avuto un piccolo malinteso sul sentiero e stanno cercando di parlarsi con calma: "Custodi delle Chiavi, il Signore del Palazzo ci ha lasciato una chiave per imparare a parlare con dolcezza quando nasce una discussione, così da non ferirci. Ci aiutate a trovare la stanza giusta?"`,
+        keyTitle: 'Proverbi 15,1',
+        keySubtitle: 'Ala Antica • Libro dei Proverbi',
+        requestIntro: 'Apri la stanza indicata nella Bibbia (1 singolo versetto), leggila con attenzione e completa il tesoro di saggezza trovando le due parole mancanti:',
+        inputs: [
+          { id: 'w1', label: '1ª Parola', placeholder: 'dol... / gent...', accepted: ['dolce', 'gentile', 'mite'] },
+          { id: 'w2', label: '2ª Parola', placeholder: 'dur... / asp...', accepted: ['dura', 'aspra', 'pungente'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? (vals[0]?.trim().toLowerCase() || 'dolce') : (vals[0]?.trim() || '________');
+          const v2 = solved ? (vals[1]?.trim().toLowerCase() || 'dura') : (vals[1]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«Una risposta ${formatBlank(v1, solved, !!vals[0])} allontana la collera, ma una parola ${formatBlank(v2, solved, !!vals[1])} fa crescere l'ira.»`;
+          }
+          return `«Una risposta ${formatBlank(v1, solved, !!vals[0])} calma la collera, ma una parola ${formatBlank(v2, solved, !!vals[1])} fa salire l'ira.»`;
+        },
+        hint1: "Resta nell'Ala Antica nella torre dei Proverbi, ma questa volta scendi al piano 15 (capitolo 15) ed entra nella stanza 1 (il primo versetto del capitolo).",
+        hint2: "Nel capitolo 15 dei Proverbi, leggi il versetto 1: la prima parola inizia per dol... (o gent... a seconda della traduzione) e la seconda inizia per dur..., asp... o pung... (a seconda della traduzione).",
+        letter: 'L',
+        letterPos: '2ª lettera della parola segreta'
+      },
+      {
+        id: 3,
+        wing: 'Ala Antica',
+        title: 'Stanza 3: Il Corridoio delle Stanze Collegate',
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%203.webp?raw=true',
+        story: `Proseguendo lungo il piano, i Custodi delle Chiavi arrivano davanti a tre porte collegate in fila sullo stesso corridoio. Due viaggiatori si fermano con un biglietto in mano: "Custodi delle Chiavi, il sentiero qui è in salita e da soli facciamo fatica: perché conviene camminare in compagnia piuttosto che restare soli? Il Signore del Palazzo ci ha affidato una chiave con la sequenza delle stanze: ci aiutate a scoprire qual è il vantaggio di stare insieme?"`,
+        keyTitle: 'Qoelet 4,9-11',
+        keySubtitle: 'oppure Ecclesiaste 4,9-11',
+        requestIntro: "Apri la torre indicata, sali al piano giusto e percorri la sequenza delle stanze dal 9 all'11 (versetti 9, 10 e 11). Poi completa il brano trovando le due parole mancanti (la prima compare due volte, la seconda compare tre volte e indica chi non è in compagnia):",
+        inputs: [
+          { id: 'w1', label: '1ª Parola (compare 2 volte)', placeholder: 'd...', accepted: ['due'] },
+          { id: 'w2', label: '2ª Parola (compare 3 volte)', placeholder: 's...', accepted: ['solo'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'due' : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'solo' : (vals[1]?.trim() || '________');
+          const b1 = formatBlank(v1, solved, !!vals[0]);
+          const b2 = formatBlank(v2, solved, !!vals[1]);
+          if (edition === 'SAN_PAOLO') {
+            return `«Meglio essere in ${b1} che uno ${b2}, perché due hanno maggior vantaggio nella loro fatica. Se infatti uno cade, può essere rialzato dal compagno. Guai, invece, a chi è ${b2}: se cade, non c’è chi lo rialzi. Anche se si va a letto, in ${b1} ci si può scaldare, ma chi è ${b2} come fa a scaldarsi?»`;
+          }
+          return `«Meglio essere in ${b1} che uno ${b2}, perché otterranno migliore compenso per la loro fatica. Infatti, se cadono, l'uno rialza l'altro. Guai invece a chi è ${b2}: se cade, non ha nessuno che lo rialzi. Inoltre, se si dorme in ${b1}, si sta caldi; ma uno ${b2} come fa a riscaldarsi?»`;
+        },
+        hint1: "Cerca nell'Ala Antica (Antico Testamento) la torre chiamata Qoelet (in alcune Bibbie si chiama Ecclesiaste), vicino ai Proverbi e al Cantico dei Cantici. Sali al piano 4 (capitolo 4) e segui la sequenza delle stanze dal numero 9 al numero 11.",
+        hint2: "Nel capitolo 4 di Qoelet / Ecclesiaste, leggi i versetti 9, 10 e 11 uno dopo l'altro: la prima e la quarta parola iniziano per d..., la seconda, la terza e l'ultima parola (che indica chi non è in compagnia) iniziano per s....",
+        letter: 'L',
+        letterPos: '3ª lettera della parola segreta'
+      },
+      {
+        id: 4,
+        wing: 'Ala Antica',
+        title: 'Stanza 4: La Sala del Rifugio Sicuro',
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%204.webp?raw=true',
+        story: `Ormai è sera e il vento soffia tra le torri del palazzo. I Custodi delle Chiavi entrano in una sala accogliente dove un gruppo di amici si sta preparando per una nuova tappa: "Custodi delle Chiavi, come si fa quando ci si sente stanchi o minacciati lungo il cammino? Dove si può cercare aiuto per non restare soli? Il Signore del Palazzo ci ha lasciato una chiave con la sequenza delle stanze: ci aiutate a trovare la risposta in questi versetti?"`,
+        keyTitle: 'Siracide 6,14-16',
+        keySubtitle: 'oppure Ecclesiastico 6,14-16',
+        requestIntro: 'Apri la torre indicata, sali al piano giusto e percorri la sequenza delle stanze dal 14 al 16 (versetti 14, 15 e 16). Poi completa il brano trovando le due parole chiave (la prima definisce l\'amico fedele e la seconda indica ciò che non ha misura):',
+        inputs: [
+          { id: 'w1', label: '1ª Parola', placeholder: 'tes...', accepted: ['tesoro'] },
+          { id: 'w2', label: '2ª Parola', placeholder: 'val...', accepted: ['valore'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'tesoro' : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'valore' : (vals[1]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«L’amico fedele è solido rifugio sicuro: chi lo trova, trova un ${formatBlank(v1, solved, !!vals[0])}. L’amico fedele non ha prezzo, non c'è misura per il suo ${formatBlank(v2, solved, !!vals[1])}. L’amico fedele è medicina che dà vita, lo troveranno quanti temono il Signore.»`;
+          }
+          return `«Un amico fedele è un rifugio sicuro; chi lo trova, ha trovato un ${formatBlank(v1, solved, !!vals[0])}. Un amico fedele non ha prezzo e non c'è misura al suo ${formatBlank(v2, solved, !!vals[1])}. Un amico fedele è balsamo di vita...»`;
+        },
+        hint1: "Cerca nell'Ala Antica (Antico Testamento) la torre chiamata Siracide (in alcune Bibbie è indicata come Ecclesiastico), tra i libri sapienziali, dopo il libro della Sapienza e prima di Isaia. Sali al piano 6 (capitolo 6) e segui la sequenza delle stanze dal numero 14 al numero 16.",
+        hint2: "Nel capitolo 6 di Siracide / Ecclesiastico, leggi i versetti 14, 15 e 16 uno dopo l'altro: la prima parola (qualcosa di molto prezioso da custodire) inizia per tes... e la seconda (ciò che rende prezioso l'amico fedele) inizia per val....",
+        letter: 'E',
+        letterPos: '4ª lettera della parola segreta'
+      },
+      {
+        id: 5,
+        wing: 'Ala Nuova',
+        title: "Stanza 5: Il Chiostro dell'Ala Nuova",
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%205.webp?raw=true',
+        story: `Oltrepassata la soglia verso l'Ala Nuova, i Custodi delle Chiavi arrivano in un chiostro luminoso dove alcuni bambini si fermano pensierosi: "Custodi delle Chiavi, quando si litiga o si ha un momento difficile con i compagni, come si fa a volersi bene davvero? Il Signore del Palazzo ci ha lasciato una chiave con due stanze separate dal punto: ci aiutate a trovare la risposta?"`,
+        keyTitle: 'Giovanni 15,12.15',
+        keySubtitle: 'Ala Nuova • Vangelo secondo Giovanni',
+        requestIntro: 'Apri la torre indicata nel Nuovo Testamento, sali al piano giusto e cerca solo le due stanze indicate, separate dal punto (12 e 15 — saltando il 13 e il 14). Poi completa il brano trovando le parole mancanti:',
+        inputs: [
+          { id: 'w1', label: '1ª Parola (v. 12)', placeholder: 'ami...', accepted: ['amiate'] },
+          { id: 'w2', label: '2ª Parola (v. 12)', placeholder: 'am...', accepted: ['amato'] },
+          { id: 'w3', label: '3ª Parola (v. 15)', placeholder: 'amic...', accepted: ['amici'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'amiate' : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'amato' : (vals[1]?.trim() || '________');
+          const v3 = solved ? 'amici' : (vals[2]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«Questo è il mio comandamento: che vi ${formatBlank(v1, solved, !!vals[0])} gli uni gli altri come io ho ${formatBlank(v2, solved, !!vals[1])} voi... Non vi chiamo più servi, perché il servo non sa ciò che fa il padrone. Vi ho chiamati ${formatBlank(v3, solved, !!vals[2])}, perché tutto quello che ho udito dal Padre mio ve l'ho fatto conoscere.»`;
+          }
+          return `«Questo è il mio comandamento: che vi ${formatBlank(v1, solved, !!vals[0])} gli uni gli altri come io ho ${formatBlank(v2, solved, !!vals[1])} voi... Non vi chiamo più servi, perché il servo non sa quello che fa il suo padrone; ma vi ho chiamati ${formatBlank(v3, solved, !!vals[2])}, perché tutto ciò che ho udito dal Padre mio l'ho fatto conoscere a voi.»`;
+        },
+        hint1: "Entra nell'Ala Nuova (Nuovo Testamento) e cerca la quarta torre, quella del Vangelo secondo Giovanni. Sali al piano 15 (capitolo 15) e leggi solo la stanza 12 (versetto 12) e poi la stanza 15 (versetto 15), saltando i numeri in mezzo.",
+        hint2: "Nel capitolo 15 del Vangelo secondo Giovanni, guarda i versetti 12 e 15: le due parole del versetto 12 iniziano per am... (o ami...), mentre la parola del versetto 15 indica chi non è un semplice servitore e inizia per am... (o amic...).",
+        hint2SanPaolo: "Nel capitolo 15 del Vangelo secondo Giovanni, guarda i versetti 12 e 15: le due parole del versetto 12 iniziano per ami... e ama..., mentre la parola del versetto 15 indica chi non è un semplice servitore e inizia per am...",
+        letter: 'A',
+        letterPos: '5ª lettera della parola segreta'
+      },
+      {
+        id: 6,
+        wing: 'Ala Nuova',
+        title: 'Stanza 6: La Galleria degli Specchi e dei Passi Condivisi',
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%206.jpg?raw=true',
+        story: `Salendo nell'Ala Nuova, i Custodi delle Chiavi arrivano in una galleria dove due compagni si sono appena scambiati un dispetto e si fermano a riflettere: "Custodi delle Chiavi, quando qualcuno ci fa del male o un dispetto ci verrebbe voglia di ritornargli lo stesso gesto... ma il Signore del Palazzo ci ha invitato a cercare un consiglio con la chiave: ci aiutate a trovare la risposta in questi versetti?"`,
+        keyTitle: 'Romani 12,10.17',
+        keySubtitle: 'Ala Nuova • Lettera ai Romani',
+        requestIntro: 'Apri la torre indicata nel Nuovo Testamento, sali al piano giusto e cerca solo le due stanze indicate, separate dal punto (10 e 17 — saltando i numeri in mezzo). Poi completa il brano trovando le parole mancanti:',
+        inputs: [
+          {
+            id: 'w1',
+            label: '1ª Parola (v. 10)',
+            placeholder: 'aff...',
+            accepted: ['affetto'],
+            placeholderSanPaolo: 'amo...',
+            acceptedSanPaolo: ['amore']
+          },
+          { id: 'w2', label: '2ª Parola (v. 17)', placeholder: 'm...', accepted: ['male'] },
+          { id: 'w3', label: '3ª Parola (v. 17)', placeholder: 'm...', accepted: ['male'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const defaultFirst = edition === 'SAN_PAOLO' ? 'amore' : 'affetto';
+          const v1 = solved ? defaultFirst : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'male' : (vals[1]?.trim() || '________');
+          const v3 = solved ? 'male' : (vals[2]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«Amatevi cordialmente con l’${formatBlank(v1, solved, !!vals[0])} di fratelli, prevenitevi vicendevolmente nella stima... Non restituite a nessuno ${formatBlank(v2, solved, !!vals[1])} per ${formatBlank(v3, solved, !!vals[2])}. Studiatevi di compiere il bene davanti a tutti gli uomini.»`;
+          }
+          return `«Amatevi gli uni gli altri con ${formatBlank(v1, solved, !!vals[0])} fraterno, gareggiate nello stimarvi a vicenda... Non rendete a nessuno ${formatBlank(v2, solved, !!vals[1])} per ${formatBlank(v3, solved, !!vals[2])}. Cercate di compiere il bene davanti a tutti gli uomini.»`;
+        },
+        hint1: "Entra nell'Ala Nuova (Nuovo Testamento), dopo gli Atti degli Apostoli, e cerca la torre della Lettera ai Romani. Sali al piano 12 (capitolo 12) e leggi solo la stanza 10 (versetto 10) e poi la stanza 17 (versetto 17), saltando i numeri in mezzo.",
+        hint2: "Nel capitolo 12 della Lettera ai Romani, guarda i versetti 10 e 17: la prima parola (che indica un legame caldo e familiare) inizia per aff..., mentre le due parole uguali nel versetto 17 (che indicano ciò che non bisogna restituire) iniziano per m....",
+        hint2SanPaolo: "Nel capitolo 12 della Lettera ai Romani, guarda i versetti 10 e 17: la prima parola (che indica un legame caldo e familiare) inizia per amo..., mentre le due parole uguali nel versetto 17 (che indicano ciò che non bisogna restituire) iniziano per m....",
+        letter: 'N',
+        letterPos: '6ª lettera della parola segreta'
+      },
+      {
+        id: 7,
+        wing: 'Ala Nuova',
+        title: 'Stanza 7: Il Belvedere del Tramonto sulle Torri',
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%207.webp?raw=true',
+        story: `Il sole sta scendendo sul Palazzo delle 73 Torri e l'aria si fa tiepida. I Custodi delle Chiavi arrivano su un belvedere dove un compagno ha il broncio dopo una partita persa: "Custodi delle Chiavi, quando ci arrabbiamo davvero e ci sale la rabbia, come facciamo a non lasciarla crescere e a farla passare prima che sia troppo tardi? Il Signore del Palazzo ci ha lasciato una chiave per questa stanza: ci aiutate a trovare un consiglio?"`,
+        keyTitle: 'Efesini 4,26',
+        keySubtitle: 'Ala Nuova • Lettera agli Efesini',
+        requestIntro: 'Apri la torre indicata nel Nuovo Testamento, sali al piano giusto e cerca la stanza 26 (versetto 26). Poi completa la frase trovando la parola mancante:',
+        inputs: [
+          { id: 'w1', label: 'Parola mancante', placeholder: 's...', accepted: ['sole'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'sole' : (vals[0]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«Se vi adirate, non peccate; il ${formatBlank(v1, solved, !!vals[0])} non tramonti sulla vostra collera.»`;
+          }
+          return `«Adiratevi, ma non peccate; non tramonti il ${formatBlank(v1, solved, !!vals[0])} sopra la vostra ira.»`;
+        },
+        hint1: "Entra nell'Ala Nuova (Nuovo Testamento), nella sezione delle lettere di Paolo, e cerca la torre della Lettera agli Efesini, dopo la Lettera ai Galati. Sali al piano 4 (capitolo 4) e cerca la stanza 26 (versetto 26).",
+        hint2: "Nel capitolo 4 della Lettera agli Efesini, al versetto 26, la parola mancante (che compare anche nella scena del belvedere mentre cala la sera) inizia per s....",
+        letter: 'Z',
+        letterPos: '7ª lettera della parola segreta'
+      },
+      {
+        id: 8,
+        wing: 'Ala Nuova & Ala Antica',
+        title: "Stanza 8: La Sala del Ponte d'Oro",
+        bg: 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Stanza%208.webp?raw=true',
+        story: `I Custodi delle Chiavi giungono infine nella Sala del Ponte d'Oro, il luogo da cui si abbracciano con lo sguardo sia l'Ala Antica sia l'Ala Nuova del Palazzo delle 73 Torri. Qui uno di loro domanda: "Custodi delle Chiavi, siamo arrivati alla fine del viaggio tra le torri. Se volessimo scegliere una sola regola semplice per sapere sempre come trattare gli altri, quale consiglio ci darebbe il Signore del Palazzo? Andiamo ad utilizzare l'ultima chiave che ci ha affidato!"`,
+        keyTitle: 'Matteo 7,12',
+        keySubtitle: 'Ala Nuova • Vangelo secondo Matteo',
+        requestIntro: 'Apri la torre indicata nel Nuovo Testamento, sali al piano giusto e cerca la stanza 12 (versetto 12). Poi completa la frase trovando le due parole mancanti:',
+        inputs: [
+          { id: 'w1', label: '1ª Parola', placeholder: 'f...', accepted: ['facciano'] },
+          { id: 'w2', label: '2ª Parola', placeholder: 'a...', accepted: ['anche'] }
+        ],
+        renderVerse: (vals, solved, edition = 'CEI2008') => {
+          const v1 = solved ? 'facciano' : (vals[0]?.trim() || '________');
+          const v2 = solved ? 'anche' : (vals[1]?.trim() || '________');
+          if (edition === 'SAN_PAOLO') {
+            return `«Quanto dunque desiderate che gli uomini vi ${formatBlank(v1, solved, !!vals[0])}, fatelo ${formatBlank(v2, solved, !!vals[1])} voi ad essi. Questa è infatti la legge e i profeti.»`;
+          }
+          return `«Tutto quanto volete che gli uomini ${formatBlank(v1, solved, !!vals[0])} a voi, ${formatBlank(v2, solved, !!vals[1])} voi fatelo a loro: questa infatti è la Legge e i Profeti.»`;
+        },
+        hint1: "Entra nell'Ala Nuova (Nuovo Testamento) e cerca la prima torre all'inizio del Nuovo Testamento, quella del Vangelo secondo Matteo. Sali al piano 7 (capitolo 7) e cerca la stanza 12 (versetto 12).",
+        hint2: "Nel capitolo 7 del Vangelo secondo Matteo, al versetto 12, la prima parola mancante (un verbo che indica l'azione che vorremmo ricevere dagli altri) inizia per f..., mentre la seconda parola mancante inizia per a....",
+        letter: 'A',
+        letterPos: '8ª e ultima lettera della parola segreta'
+      }
+    ];
+
+    const FINAL_1_BG = 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Finale%20-%20schermata%201.webp?raw=true';
+    const FINAL_2_BG = 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Finale%20-%20schermata%202.webp?raw=true';
+
+    // Funzione di supporto per evidenziare le parole nel versetto
+    function formatBlank(text, solved, hasValue) {
+      if (solved) {
+        return `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-200 text-emerald-950 font-extrabold border-b-2 border-emerald-600 shadow-sm">${escapeHtml(text)}</span>`;
+      }
+      if (hasValue) {
+        return `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-amber-200 text-amber-950 font-bold border-b-2 border-amber-600">${escapeHtml(text)}</span>`;
+      }
+      return `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-amber-900/10 text-amber-800 font-bold tracking-widest border-b-2 border-dashed border-amber-700">________</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Sospende automaticamente la musica di sottofondo quando ci si trova sulla
+     * slide del video introduttivo e la riprende quando si esce da quella slide.
+     */
+    let musicPausedForIntroVideo = false;
+
+    function syncBgMusicWithIntroVideo() {
+      const bgAudio = document.getElementById('bg-music');
+      const onIntroVideo = state.phase === 'INTRO' && INTRO_SLIDES[state.introIndex]?.type === 'video';
+
+      if (onIntroVideo) {
+        if (!musicPausedForIntroVideo) {
+          musicPausedForIntroVideo = true;
+          if (bgAudio && !bgAudio.paused) {
+            sound.fadeOutBgMusic(3000);
+          }
+        }
+      } else if (musicPausedForIntroVideo) {
+        musicPausedForIntroVideo = false;
+        if (!sound.muted && bgAudio && bgAudio.getAttribute('src')) {
+          sound.fadeInBgMusic(3000);
+        }
+      }
+      syncMusicCornerButton();
+    }
+
+    /**
+     * =========================================================================
+     * 3. STATO DELL'APPLICAZIONE
+     * =========================================================================
+     */
+    const state = {
+      phase: 'INTRO', // 'INTRO' | 'TRANSLATION_SELECT' | 'ROOMS' | 'FINAL_1' | 'FINAL_2'
+      bibleEdition: 'CEI2008', // 'CEI2008' | 'SAN_PAOLO'
+      introIndex: 0,
+      roomIndex: 0, // 0..7
+      roomStep: 1,  // 1: Frase, 2: Chiave dorata, 3: Richiesta & Input, 4: Celebrazione stanza
+      roomRevealCountdown: 0, // Conto alla rovescia di 6s per osservare lo sfondo della stanza
+      roomRevealInterval: null,
+      final1Step: 1, // 1: Frase, 2: Inserimento codice segreto
+      final2Step: 1, // 1: Frase arcobaleno, 2: Brano Genesi, 3: Domanda classe, 4: FINE! + Coriandoli
+
+      // Progresso stanze
+      roomsState: ROOMS.map((r) => ({
+        solved: false,
+        hint1Used: false,
+        hint2Used: false,
+        pointsEarned: 0,
+        inputs: r.inputs.map(() => ''),
+        errorMsg: ''
+      })),
+
+      // Codice finale
+      secretInput: '',
+      secretError: false,
+
+      // Timer & Punteggio
+      elapsedSeconds: 0,
+      timerRunning: false,
+      timerPaused: false,
+      timerInterval: null
+    };
+
+    /**
+     * =========================================================================
+     * 4. GESTIONE TIMER VISIVO E PUNTEGGIO
+     * =========================================================================
+     */
+    function startTimer() {
+      if (state.timerInterval) return;
+      state.timerRunning = true;
+      state.timerPaused = false;
+      state.timerInterval = setInterval(() => {
+        if (state.timerRunning && !state.timerPaused) {
+          state.elapsedSeconds++;
+          const timerEl = document.getElementById('hud-timer-text');
+          if (timerEl) {
+            timerEl.textContent = formatTime(state.elapsedSeconds);
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      state.timerRunning = false;
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function togglePauseTimer() {
+      sound.playClick();
+      state.timerPaused = !state.timerPaused;
+      render();
+    }
+
+    /**
+     * Gestione attesa di 6 secondi all'apertura di una stanza o delle schermate finali per ammirare lo sfondo
+     */
+    function startRoomRevealDelay() {
+      clearRoomRevealDelay();
+      state.roomRevealCountdown = 6;
+      state.roomRevealInterval = setInterval(() => {
+        if (!state.timerPaused) {
+          state.roomRevealCountdown--;
+          if (state.roomRevealCountdown <= 0) {
+            clearRoomRevealDelay();
+            render();
+          } else {
+            const countEl = document.getElementById('room-reveal-seconds');
+            if (countEl) {
+              countEl.textContent = `${state.roomRevealCountdown}s`;
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function clearRoomRevealDelay() {
+      if (state.roomRevealInterval) {
+        clearInterval(state.roomRevealInterval);
+        state.roomRevealInterval = null;
+      }
+      state.roomRevealCountdown = 0;
+    }
+
+    function skipRoomRevealDelay() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 5. FUNZIONI DI SUPPORTO PUNTEGGIO E FORMATTAZIONE TEMPO
+     * =========================================================================
+     */
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getAvailableRoomPoints(roomIdx) {
+      const rs = state.roomsState[roomIdx];
+      let pts = 10;
+      if (rs.hint1Used) pts -= 2;
+      if (rs.hint2Used) pts -= 3;
+      return Math.max(0, pts);
+    }
+
+    function getTotalScore() {
+      return state.roomsState.reduce((sum, rs) => sum + (rs.solved ? rs.pointsEarned : 0), 0);
+    }
+
+    /**
+     * =========================================================================
+     * 6. EFFETTO CORIANDOLI FINALI (CANVAS)
+     * =========================================================================
+     */
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const getViewportSize = () => ({
+        w: window.innerWidth || document.documentElement.clientWidth,
+        h: window.innerHeight || document.documentElement.clientHeight
+      });
+      let size = getViewportSize();
+      canvas.width = size.w;
+      canvas.height = size.h;
+
+      const colors = ['#fbbf24', '#34d399', '#60a5fa', '#f472b6', '#a78bfa', '#fde047'];
+      confettiParticles = Array.from({ length: 160 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 9 + Math.random() * 8,
+        h: 7 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 4,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vRot: -6 + Math.random() * 12
+      }));
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      function step() {
+        size = getViewportSize();
+        canvas.width = size.w;
+        canvas.height = size.h;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        confettiParticles.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+
+        confettiAnimId = requestAnimationFrame(step);
+      }
+
+      step();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function goIntroNext() {
+      sound.playClick();
+      if (state.introIndex < INTRO_SLIDES.length - 1) {
+        state.introIndex++;
+      } else {
+        // Prima della Stanza 1: schermata di scelta della traduzione della Bibbia
+        state.phase = 'TRANSLATION_SELECT';
+      }
+      sound.ensureBgMusic();
+      render();
+    }
+
+    function selectBibleEdition(edition) {
+      sound.playClick();
+      state.bibleEdition = edition === 'SAN_PAOLO' ? 'SAN_PAOLO' : 'CEI2008';
+      state.phase = 'ROOMS';
+      state.roomIndex = 0;
+      state.roomStep = 1;
+      startTimer();
+      startRoomRevealDelay();
+      sound.ensureBgMusic();
+      render();
+    }
+
+    function goBackFromTranslationSelect() {
+      sound.playClick();
+      state.phase = 'INTRO';
+      state.introIndex = INTRO_SLIDES.length - 1;
+      render();
+    }
+
+    function goIntroPrev() {
+      sound.playClick();
+      if (state.introIndex > 0) {
+        state.introIndex--;
+        sound.ensureBgMusic();
+        render();
+      }
+    }
+
+    function goRoomStepNext() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      const rs = state.roomsState[state.roomIndex];
+      const maxStep = rs.solved ? 4 : 3;
+      if (state.roomStep < maxStep) {
+        state.roomStep++;
+        if (state.roomStep === 2) {
+          sound.playKeySparkle();
+        }
+        render();
+      }
+    }
+
+    function goRoomStepPrev() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      if (state.roomStep > 1) {
+        state.roomStep--;
+        render();
+      } else if (state.roomIndex > 0) {
+        // Torna alla stanza precedente all'ultimo step
+        state.roomIndex--;
+        state.roomStep = state.roomsState[state.roomIndex].solved ? 4 : 3;
+        render();
+      } else {
+        // Torna alla schermata di scelta della traduzione della Bibbia
+        state.phase = 'TRANSLATION_SELECT';
+        render();
+      }
+    }
+
+    function unlockHint1() {
+      const rs = state.roomsState[state.roomIndex];
+      if (!rs.hint1Used && !rs.solved) {
+        sound.playHint();
+        rs.hint1Used = true;
+        render();
+      }
+    }
+
+    function unlockHint2() {
+      const rs = state.roomsState[state.roomIndex];
+      if (!rs.hint2Used && !rs.solved) {
+        sound.playHint();
+        rs.hint2Used = true;
+        render();
+      }
+    }
+
+    function updateRoomInput(inputIdx, value) {
+      const rs = state.roomsState[state.roomIndex];
+      rs.inputs[inputIdx] = value;
+      rs.errorMsg = '';
+      // Aggiorna l'anteprima del versetto in tempo reale senza perdere il focus dell'input
+      const previewEl = document.getElementById('verse-live-preview');
+      if (previewEl) {
+        previewEl.innerHTML = ROOMS[state.roomIndex].renderVerse(rs.inputs, rs.solved, state.bibleEdition);
+      }
+    }
+
+    function normalizeWord(str) {
+      return (str || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;:!?'"«»()]/g, '');
+    }
+
+    function verifyRoomAnswer() {
+      const room = ROOMS[state.roomIndex];
+      const rs = state.roomsState[state.roomIndex];
+      if (rs.solved) {
+        state.roomStep = 4;
+        render();
+        return;
+      }
+
+      let allCorrect = true;
+      for (let i = 0; i < room.inputs.length; i++) {
+        const userVal = normalizeWord(rs.inputs[i]);
+        const rawAccepted =
+          state.bibleEdition === 'SAN_PAOLO' && room.inputs[i].acceptedSanPaolo
+            ? room.inputs[i].acceptedSanPaolo
+            : room.inputs[i].accepted;
+        const acceptedList = rawAccepted.map(normalizeWord);
+        if (!acceptedList.includes(userVal)) {
+          allCorrect = false;
+          break;
+        }
+      }
+
+      if (allCorrect) {
+        rs.solved = true;
+        rs.errorMsg = '';
+        rs.pointsEarned = getAvailableRoomPoints(state.roomIndex);
+        state.roomStep = 4;
+        sound.playCorrect();
+        setTimeout(() => sound.playLetterUnlock(), 450);
+        render();
+      } else {
+        sound.playError();
+        rs.errorMsg = 'Controllate bene il versetto nella Bibbia e riprovate! Potete anche usare un indizio se serve.';
+        render();
+        const card = document.getElementById('room-active-card');
+        if (card) {
+          card.classList.remove('animate-shake');
+          void card.offsetWidth;
+          card.classList.add('animate-shake');
+        }
+      }
+    }
+
+    function goNextRoom() {
+      sound.playClick();
+      if (state.roomIndex < ROOMS.length - 1) {
+        state.roomIndex++;
+        state.roomStep = 1;
+        startRoomRevealDelay();
+      } else {
+        // Tutte le 8 stanze completate -> 1^ Schermata Finale (con attesa di 6s)
+        state.phase = 'FINAL_1';
+        state.final1Step = 1;
+        startRoomRevealDelay();
+      }
+      render();
+    }
+
+    function goFinal1Next() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      if (state.final1Step === 1) {
+        state.final1Step = 2;
+        render();
+      }
+    }
+
+    function goFinal1Prev() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      if (state.final1Step === 2) {
+        state.final1Step = 1;
+      } else {
+        state.phase = 'ROOMS';
+        state.roomIndex = ROOMS.length - 1;
+        state.roomStep = 4;
+      }
+      render();
+    }
+
+    function verifySecretCode() {
+      const cleaned = normalizeWord(state.secretInput).toUpperCase();
+      if (cleaned === 'ALLEANZA') {
+        state.secretError = false;
+        stopTimer();
+        state.phase = 'FINAL_2';
+        state.final2Step = 1;
+        startRoomRevealDelay();
+        sound.playGrandVictory();
+        render();
+      } else {
+        state.secretError = true;
+        sound.playError();
+        render();
+        const box = document.getElementById('final1-card');
+        if (box) {
+          box.classList.remove('animate-shake');
+          void box.offsetWidth;
+          box.classList.add('animate-shake');
+        }
+      }
+    }
+
+    function goFinal2Next() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      if (state.final2Step < 4) {
+        state.final2Step++;
+        if (state.final2Step === 4) {
+          sound.playGrandVictory();
+          startConfetti();
+        }
+        render();
+      }
+    }
+
+    function goFinal2Prev() {
+      sound.playClick();
+      clearRoomRevealDelay();
+      stopConfetti();
+      if (state.final2Step > 1) {
+        state.final2Step--;
+      } else {
+        state.phase = 'FINAL_1';
+        state.final1Step = 2;
+      }
+      render();
+    }
+
+    function restartGame() {
+      sound.playClick();
+      stopConfetti();
+      stopTimer();
+      clearRoomRevealDelay();
+      state.phase = 'INTRO';
+      state.bibleEdition = 'CEI2008';
+      state.introIndex = 0;
+      state.roomIndex = 0;
+      state.roomStep = 1;
+      state.final1Step = 1;
+      state.final2Step = 1;
+      state.secretInput = '';
+      state.secretError = false;
+      state.elapsedSeconds = 0;
+      state.timerRunning = false;
+      state.timerPaused = false;
+      state.roomsState = ROOMS.map((r) => ({
+        solved: false,
+        hint1Used: false,
+        hint2Used: false,
+        pointsEarned: 0,
+        inputs: r.inputs.map(() => ''),
+        errorMsg: ''
+      }));
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 7. COMPONENTI GRAFICI (SVG CHIAVE DORATA & HUD SUPERIORE)
+     * =========================================================================
+     */
+    function renderGoldenKeySVG(title, subtitle) {
+      return `
+        <div class="flex flex-col items-center justify-center my-2 animate-pop">
+          <div class="relative w-full max-w-md flex flex-col items-center">
+            <!-- Bagliore magico dietro la chiave -->
+            <div class="absolute inset-0 bg-amber-400/25 blur-2xl rounded-full pointer-events-none"></div>
+
+            <!-- Chiave Dorata Vettoriale Dettagliata -->
+            <svg viewBox="0 0 420 175" class="w-72 sm:w-96 h-auto drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)] animate-float">
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="70%" stop-color="#fbbf24" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <linearGradient id="goldInner" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#b45309" />
+                  <stop offset="50%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+
+              <!-- Stelline scintillanti -->
+              <g fill="#fef08a">
+                <polygon points="45,22 48,30 56,33 48,36 45,44 42,36 34,33 42,30" />
+                <polygon points="365,25 367,31 373,33 367,35 365,41 363,35 357,33 363,31" />
+                <polygon points="210,14 212,19 217,21 212,23 210,28 208,23 203,21 208,19" />
+                <circle cx="130" cy="145" r="3" />
+                <circle cx="315" cy="142" r="2.5" />
+              </g>
+
+              <!-- Impugnatura ornata (anello della chiave) -->
+              <circle cx="88" cy="88" r="54" fill="url(#goldGrad)" stroke="#78350f" stroke-width="4" />
+              <circle cx="88" cy="88" r="36" fill="#1e1b4b" stroke="url(#goldInner)" stroke-width="5" />
+              <!-- Decorazioni corona sull'impugnatura -->
+              <circle cx="30" cy="88" r="9" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5" />
+              <circle cx="88" cy="30" r="9" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5" />
+              <circle cx="88" cy="146" r="9" fill="url(#goldGrad)" stroke="#78350f" stroke-width="2.5" />
+
+              <!-- Collare decorativo -->
+              <rect x="138" y="68" width="16" height="40" rx="6" fill="url(#goldGrad)" stroke="#78350f" stroke-width="3" />
+
+              <!-- Stelo della chiave -->
+              <rect x="152" y="77" width="225" height="22" rx="6" fill="url(#goldGrad)" stroke="#78350f" stroke-width="3" />
+              <line x1="160" y1="84" x2="365" y2="84" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round" />
+
+              <!-- Denti della chiave -->
+              <path d="M 305 99 L 305 136 L 323 136 L 323 118 L 336 118 L 336 142 L 364 142 L 364 99 Z"
+                    fill="url(#goldGrad)" stroke="#78350f" stroke-width="3" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Targhetta con l'incisione biblica -->
+            <div class="mt-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-950 via-amber-900 to-amber-950 border-2 border-amber-300 shadow-2xl text-center animate-glow">
+              <div class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-0.5">
+                Incisione sulla Chiave Dorata
+              </div>
+              <div class="font-title text-2xl sm:text-4xl font-black text-amber-200 tracking-wide drop-shadow">
+                ${escapeHtml(title)}
+              </div>
+              ${subtitle ? `<div class="text-sm sm:text-base text-amber-100/90 font-semibold mt-1">${escapeHtml(subtitle)}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHUD() {
+      const totalScore = getTotalScore();
+      const showRoomProgress = state.phase === 'ROOMS';
+
+      return `
+        <header class="relative z-40 w-full bg-slate-950/88 backdrop-blur-md border-b-2 border-amber-500/50 px-3 py-2 sm:px-6 sm:py-2.5 shadow-xl">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+
+            <!-- Sinistra: Titolo & Avanzamento Stanza -->
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-slate-950 font-black text-lg sm:text-xl shadow-md border border-amber-100">
+                🏰
+              </div>
+              <div>
+                <div class="font-title text-xs sm:text-sm md:text-base font-bold text-amber-300 leading-tight">
+                  Il Palazzo delle 73 Torri
+                </div>
+                <div class="text-xs text-amber-100/85 font-semibold">
+                  ${
+                    showRoomProgress
+                      ? `Stanza <span class="text-amber-300 font-bold">${state.roomIndex + 1}</span> di 8 • <span class="text-sky-300">${ROOMS[state.roomIndex].wing}</span>`
+                      : state.phase === 'TRANSLATION_SELECT'
+                      ? 'Scelta della Bibbia'
+                      : state.phase === 'FINAL_1'
+                      ? 'La Porta Finale del Palazzo'
+                      : state.phase === 'FINAL_2'
+                      ? 'Codice Sbloccato: ALLEANZA!'
+                      : 'Introduzione al Viaggio'
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Centro: Le 8 Lettere del Codice Segreto -->
+            <div class="order-3 lg:order-2 w-full lg:w-auto flex items-center justify-center gap-1 sm:gap-1.5 py-1 lg:py-0">
+              <span class="hidden sm:inline-block text-xs font-bold uppercase tracking-wider text-amber-300/90 mr-1">
+                Codice:
+              </span>
+              ${ROOMS.map((r, idx) => {
+                const unlocked = state.roomsState[idx].solved;
+                return `
+                  <div class="w-7 h-8 sm:w-9 sm:h-10 rounded-lg flex items-center justify-center font-kids font-bold text-base sm:text-xl transition-all duration-300 ${
+                    unlocked
+                      ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 border-2 border-white shadow-[0_0_12px_rgba(251,191,36,0.8)] animate-letter'
+                      : 'bg-slate-900/90 text-slate-500 border-2 border-amber-500/35'
+                  }">
+                    ${unlocked ? r.letter : '_'}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Destra: Timer Visivo, Punteggio e Toggle Audio -->
+            <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+              <!-- Timer Visivo -->
+              ${
+                state.phase !== 'INTRO' && state.phase !== 'TRANSLATION_SELECT'
+                  ? `
+                <button
+                  onclick="togglePauseTimer()"
+                  title="${state.phase === 'FINAL_2' ? 'Tempo finale' : 'Clicca per mettere in pausa o riprendere il tempo'}"
+                  class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400/50 hover:border-amber-300 transition text-xs sm:text-sm font-bold text-amber-200 shadow-inner"
+                >
+                  <span class="${state.timerRunning && !state.timerPaused ? 'animate-pulse' : ''}">⏳</span>
+                  <span id="hud-timer-text" class="font-mono tracking-wider">${formatTime(state.elapsedSeconds)}</span>
+                  ${
+                    state.phase !== 'FINAL_2'
+                      ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">${state.timerPaused ? '▶' : '⏸'}</span>`
+                      : ''
+                  }
+                </button>
+              `
+                  : ''
+              }
+
+              <!-- Pulsante Schermo Intero per PC e Digital Board -->
+              <button
+                id="hud-fullscreen-btn"
+                type="button"
+                onclick="toggleFullscreenMode()"
+                aria-label="Apri a schermo intero"
+                class="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/50 hover:border-amber-300 flex items-center justify-center text-base sm:text-lg xl:text-xl text-amber-200 shadow transition"
+                title="Apri a schermo intero per PC e Digital Board (F)"
+              >
+                ${isAppFullscreen() ? '🗗' : '⛶'}
+              </button>
+
+              <!-- Pulsante Audio On/Off -->
+              <button
+                onclick="handleToggleAudio()"
+                aria-label="Attiva o disattiva effetti sonori"
+                class="w-9 h-9 sm:w-10 sm:h-10 xl:w-11 xl:h-11 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-400/50 flex items-center justify-center text-base sm:text-lg shadow transition"
+                title="${sound.muted ? 'Attiva suoni' : 'Disattiva suoni'}"
+              >
+                ${sound.muted ? '🔇' : '🔊'}
+              </button>
+            </div>
+
+          </div>
+        </header>
+      `;
+    }
+
+    function handleToggleAudio() {
+      sound.toggleMute();
+      render();
+    }
+
+    /**
+     * =========================================================================
+     * 8. RENDERING DELLE FASI (INTRO, STANZE 1-8, FINALE 1, FINALE 2)
+     * =========================================================================
+     */
+    function renderIntro() {
+      const slide = INTRO_SLIDES[state.introIndex];
+      const isFirst = state.introIndex === 0;
+
+      if (slide.type === 'image') {
+        return `
+          <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+            <!-- Sfondo sfocato decorativo per riempire eventuali bande laterali -->
+            <div
+              class="absolute inset-0 bg-cover bg-center opacity-25 blur-xl scale-110 pointer-events-none"
+              style="background-image: url('${slide.url}')"
+            ></div>
+
+            <!-- Immagine principale intera (object-contain) -->
+            <div class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6 min-h-0">
+              <img
+                src="${slide.url}"
+                alt="${escapeHtml(slide.alt)}"
+                class="max-w-full max-h-[74vh] sm:max-h-[78vh] w-auto h-auto object-contain rounded-2xl border-2 border-amber-400/60 shadow-[0_15px_50px_rgba(0,0,0,0.85)] animate-pop"
+              />
+            </div>
+
+            <!-- Barra Navigazione Indietro / Avanti -->
+            <div class="relative z-20 w-full bg-slate-950/90 border-t border-amber-500/40 px-4 py-3 sm:py-4">
+              <div class="max-w-4xl mx-auto flex items-center justify-between gap-4">
+                <button
+                  onclick="goIntroPrev()"
+                  ${isFirst ? 'disabled' : ''}
+                  class="btn-wood font-kids font-bold px-5 py-2.5 sm:px-7 sm:py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2"
+                >
+                  <span>⬅</span> Indietro
+                </button>
+
+                <!-- Indicatori pallini slide intro -->
+                <div class="hidden sm:flex items-center gap-2">
+                  ${INTRO_SLIDES.map((_, i) => `
+                    <span class="h-2.5 rounded-full transition-all ${
+                      i === state.introIndex ? 'w-8 bg-amber-400' : 'w-2.5 bg-amber-200/30'
+                    }"></span>
+                  `).join('')}
+                </div>
+
+                <button
+                  onclick="goIntroNext()"
+                  class="btn-gold font-kids font-bold px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2"
+                >
+                  ${slide.nextLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Slide video introduttivo (sostituisce la seconda pagina testuale)
+      if (slide.type === 'video') {
+        return `
+          <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+            <div
+              class="absolute inset-0 bg-cover bg-center opacity-25 blur-xl scale-110 pointer-events-none"
+              style="background-image: url('${slide.posterBg}')"
+            ></div>
+
+            <div class="relative z-10 flex-1 flex flex-col items-center justify-center p-3 sm:p-6 xl:p-8 min-h-0">
+              <div class="royal-glass board-stage w-full max-w-5xl rounded-3xl p-3 sm:p-5 animate-pop flex flex-col items-center">
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-kids font-bold text-xs sm:text-sm">
+                    <span>🎬</span> ${escapeHtml(slide.title)} • Musica in pausa durante il video
+                  </div>
+                  <a
+                    href="https://youtu.be/S6n_WC9zs2Y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="pauseBgMusicForExternalVideo()"
+                    class="btn-gold board-btn-touch font-kids font-bold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2"
+                  >
+                    <span>▶</span> Apri video su YouTube
+                  </a>
+                </div>
+                <div class="w-full aspect-video max-h-[60vh] sm:max-h-[64vh] rounded-2xl overflow-hidden border-2 border-amber-400/70 shadow-2xl bg-black">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube.com/embed/S6n_WC9zs2Y"
+                    title="${escapeHtml(slide.title)}"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <p class="mt-2.5 text-center text-xs sm:text-sm text-amber-100/85">
+                  Suggerimento: se il riquadro qui sopra mostra un errore di configurazione del video, clicca su <strong>"Apri video su YouTube"</strong> in alto a destra e poi torna qui per premere <strong>Avanti</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- Barra Navigazione Indietro / Avanti -->
+            <div class="relative z-20 w-full bg-slate-950/90 border-t border-amber-500/40 px-4 py-3 sm:py-4 xl:py-5">
+              <div class="max-w-4xl xl:max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <button
+                  onclick="goIntroPrev()"
+                  ${isFirst ? 'disabled' : ''}
+                  class="btn-wood board-btn-touch font-kids font-bold px-5 py-2.5 sm:px-7 sm:py-3 xl:px-8 rounded-2xl text-base sm:text-lg xl:text-xl flex items-center gap-2"
+                >
+                  <span>⬅</span> Indietro
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2">
+                  ${INTRO_SLIDES.map((_, i) => `
+                    <span class="h-2.5 xl:h-3 rounded-full transition-all ${
+                      i === state.introIndex ? 'w-8 xl:w-10 bg-amber-400' : 'w-2.5 xl:w-3 bg-amber-200/30'
+                    }"></span>
+                  `).join('')}
+                </div>
+
+                <button
+                  onclick="goIntroNext()"
+                  class="btn-gold board-btn-touch font-kids font-bold px-6 py-2.5 sm:px-8 sm:py-3 xl:px-9 rounded-2xl text-base sm:text-lg xl:text-xl flex items-center gap-2"
+                >
+                  ${slide.nextLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Slide narrativo testuale (mantenuto come fallback)
+      return `
+        <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+          <div
+            class="absolute inset-0 bg-cover bg-center opacity-35 blur-sm scale-105 pointer-events-none"
+            style="background-image: url('${slide.bg}')"
+          ></div>
+
+          <div class="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-6 xl:p-8 overflow-y-auto">
+            <div class="parchment-card board-stage w-full max-w-4xl rounded-3xl p-5 sm:p-8 md:p-10 xl:p-12 max-h-[75vh] xl:max-h-[78vh] overflow-y-auto custom-scroll animate-pop">
+              <div class="flex items-center justify-center gap-3 mb-4">
+                <span class="text-2xl sm:text-3xl xl:text-4xl">📜</span>
+                <h1 class="font-title text-xl sm:text-3xl xl:text-4xl font-black text-amber-900 text-center">
+                  ${escapeHtml(slide.title)}
+                </h1>
+                <span class="text-2xl sm:text-3xl xl:text-4xl">✨</span>
+              </div>
+
+              <div class="space-y-3.5 xl:space-y-4 text-base sm:text-lg md:text-xl board-text-lg leading-relaxed font-medium text-stone-800">
+                ${slide.paragraphs
+                  .map(
+                    (p, idx) => `
+                    <p class="${idx === slide.paragraphs.length - 1 ? 'font-bold text-amber-950 bg-amber-200/60 p-3.5 rounded-2xl border border-amber-400 text-center' : ''}">
+                      ${escapeHtml(p)}
+                    </p>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra Navigazione Indietro / Avanti -->
+          <div class="relative z-20 w-full bg-slate-950/90 border-t border-amber-500/40 px-4 py-3 sm:py-4 xl:py-5">
+            <div class="max-w-4xl xl:max-w-6xl mx-auto flex items-center justify-between gap-4">
+              <button
+                onclick="goIntroPrev()"
+                ${isFirst ? 'disabled' : ''}
+                class="btn-wood board-btn-touch font-kids font-bold px-5 py-2.5 sm:px-7 sm:py-3 xl:px-8 rounded-2xl text-base sm:text-lg xl:text-xl flex items-center gap-2"
+              >
+                <span>⬅</span> Indietro
+              </button>
+
+              <!-- Indicatori pallini slide intro -->
+              <div class="hidden sm:flex items-center gap-2">
+                ${INTRO_SLIDES.map((_, i) => `
+                  <span class="h-2.5 xl:h-3 rounded-full transition-all ${
+                    i === state.introIndex ? 'w-8 xl:w-10 bg-amber-400' : 'w-2.5 xl:w-3 bg-amber-200/30'
+                  }"></span>
+                `).join('')}
+              </div>
+
+              <button
+                onclick="goIntroNext()"
+                class="btn-gold board-btn-touch font-kids font-bold px-6 py-2.5 sm:px-8 sm:py-3 xl:px-9 rounded-2xl text-base sm:text-lg xl:text-xl flex items-center gap-2"
+              >
+                ${slide.nextLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTranslationSelect() {
+      const bgUrl = 'https://github.com/Ady865/Palazzo-delle-73-torri/blob/main/Intro%204.jpg?raw=true';
+      return `
+        <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+          <div
+            class="absolute inset-0 bg-cover bg-center opacity-30 blur-md scale-105 pointer-events-none"
+            style="background-image: url('${bgUrl}')"
+          ></div>
+
+          <div class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+            <div class="parchment-card board-stage w-full max-w-3xl rounded-3xl p-6 sm:p-10 text-center animate-pop">
+              <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-900/15 text-amber-950 font-bold text-xs sm:text-sm mb-3">
+                <span>📖</span> Prima di entrare nella Stanza 1
+              </div>
+              <h2 class="font-title text-2xl sm:text-4xl font-black text-amber-950 mb-3">
+                Quale traduzione userai?
+              </h2>
+              <p class="text-sm sm:text-lg font-semibold text-stone-700 mb-7 max-w-xl mx-auto">
+                Scegli l'edizione della Bibbia che avete sui banchi, così i versetti e gli indizi corrisponderanno esattamente al vostro testo:
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
+                <button
+                  type="button"
+                  onclick="selectBibleEdition('CEI2008')"
+                  class="btn-gold board-btn-touch font-kids font-bold px-6 py-5 rounded-2xl text-lg sm:text-xl flex flex-col items-center justify-center gap-1.5 text-center"
+                >
+                  <span class="text-2xl">📘</span>
+                  <span>CEI 2008</span>
+                  <span class="text-xs font-semibold opacity-85">Testo ufficiale CEI</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectBibleEdition('SAN_PAOLO')"
+                  class="btn-gold board-btn-touch font-kids font-bold px-6 py-5 rounded-2xl text-lg sm:text-xl flex flex-col items-center justify-center gap-1.5 text-center"
+                >
+                  <span class="text-2xl">📙</span>
+                  <span>Nuova Versione dai Testi Antichi</span>
+                  <span class="text-xs font-semibold opacity-85">(Edizioni San Paolo)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-20 w-full bg-slate-950/90 border-t border-amber-500/40 px-4 py-3 sm:py-4">
+            <div class="max-w-4xl mx-auto flex items-center justify-between">
+              <button
+                type="button"
+                onclick="goBackFromTranslationSelect()"
+                class="btn-wood font-kids font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2"
+              >
+                <span>⬅</span> Indietro
+              </button>
+              <div class="text-amber-200/80 font-kids text-xs sm:text-sm font-semibold">
+                Seleziona un'edizione per iniziare la Stanza 1
+              </div>
+              <div class="w-24"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRoom() {
+      const room = ROOMS[state.roomIndex];
+      const rs = state.roomsState[state.roomIndex];
+      const availablePts = getAvailableRoomPoints(state.roomIndex);
+      const isObservingRoom = state.roomStep === 1 && state.roomRevealCountdown > 0 && !state.timerPaused;
+      const activeHint2 =
+        state.bibleEdition === 'SAN_PAOLO' && room.hint2SanPaolo ? room.hint2SanPaolo : room.hint2;
+      // Step indicators dentro la stanza
+      const stepLabels = [
+        { num: 1, label: '1. Il Viaggiatore' },
+        { num: 2, label: '2. La Chiave' },
+        { num: 3, label: '3. La Stanza' },
+        { num: 4, label: '4. Tesoro' }
+      ];
+
+      let centerContent = '';
+
+      if (state.roomStep === 1) {
+        // STEP 1: Frase narrativa del viaggiatore
+        centerContent = `
+          <div id="room-active-card" class="parchment-card board-stage w-full max-w-3xl rounded-3xl p-6 sm:p-9 xl:p-11 animate-pop">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-900/15 text-amber-950 font-bold text-xs sm:text-sm xl:text-base mb-3">
+              <span>🧭</span> ${escapeHtml(room.title)}
+            </div>
+            <p class="text-lg sm:text-xl md:text-2xl board-text-lg leading-relaxed font-semibold text-stone-800">
+              ${escapeHtml(room.story)}
+            </p>
+            <div class="mt-6 flex justify-end">
+              <button
+                onclick="goRoomStepNext()"
+                class="btn-gold board-btn-touch font-kids font-bold px-6 py-3 xl:px-8 rounded-2xl text-base sm:text-lg xl:text-xl flex items-center gap-2"
+              >
+                Guarda la Chiave Dorata 🗝️
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.roomStep === 2) {
+        // STEP 2: Chiave dorata con incisione
+        centerContent = `
+          <div id="room-active-card" class="royal-glass board-stage w-full max-w-3xl rounded-3xl p-6 sm:p-8 xl:p-10 text-center animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold text-xs sm:text-sm mb-2">
+              <span>🗝️</span> La Chiave del Signore del Palazzo
+            </div>
+            ${renderGoldenKeySVG(room.keyTitle, room.keySubtitle)}
+            <p class="text-amber-100/90 text-sm sm:text-base mt-3 max-w-xl mx-auto">
+              Osservate bene l'incisione sulla chiave: indica la torre (libro), il piano (capitolo) e la stanza (versetto) da aprire!
+            </p>
+            <div class="mt-6 flex justify-center">
+              <button
+                onclick="goRoomStepNext()"
+                class="btn-gold font-kids font-bold px-7 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2"
+              >
+                Apri la Richiesta 📖
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (state.roomStep === 3) {
+        // STEP 3: Richiesta, versetto con spazi, input parole, indizi guidati e conferma
+        centerContent = `
+          <div id="room-active-card" class="parchment-card board-stage w-full max-w-4xl rounded-3xl p-5 sm:p-7 xl:p-9 max-h-[75vh] xl:max-h-[78vh] overflow-y-auto custom-scroll animate-pop">
+            <!-- Intestazione con riferimento chiave promemoria e punti in palio -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-amber-500/30">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-amber-900 text-amber-200 font-title font-bold text-sm sm:text-base shadow">
+                  🗝️ ${escapeHtml(room.keyTitle)}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-amber-900">${escapeHtml(room.title)}</span>
+              </div>
+              <div class="px-3 py-1 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-900 font-bold text-xs sm:text-sm">
+                Punti in palio: ${availablePts} pt
+              </div>
+            </div>
+
+            <!-- Richiesta -->
+            <p class="text-sm sm:text-base md:text-lg font-semibold text-stone-800 mb-3">
+              ${escapeHtml(room.requestIntro)}
+            </p>
+
+            <!-- Box Versetto Biblico con anteprima live -->
+            <div id="verse-live-preview" class="p-4 sm:p-5 rounded-2xl bg-white/90 border-2 border-amber-400 shadow-inner text-base sm:text-lg md:text-xl leading-relaxed font-medium text-stone-900 mb-4">
+              ${room.renderVerse(rs.inputs, rs.solved, state.bibleEdition)}
+            </div>
+
+            <!-- Campi di inserimento delle parole -->
+            <form onsubmit="event.preventDefault(); verifyRoomAnswer();" class="space-y-4">
+              <div class="grid grid-cols-1 ${room.inputs.length === 3 ? 'sm:grid-cols-3' : room.inputs.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-1 max-w-md mx-auto'} gap-3">
+                ${room.inputs
+                  .map(
+                    (inp, i) => `
+                    <div class="flex flex-col">
+                      <label class="text-xs sm:text-sm font-bold text-amber-950 mb-1 ml-1">
+                        ${escapeHtml(inp.label)}:
+                      </label>
+                      <input
+                        type="text"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        value="${escapeHtml(rs.inputs[i])}"
+                        ${rs.solved ? 'disabled' : ''}
+                        oninput="updateRoomInput(${i}, this.value)"
+                        placeholder="Scrivi qui..."
+                        class="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-white border-2 border-amber-500 focus:border-amber-700 focus:ring-4 focus:ring-amber-300/60 outline-none text-stone-900 font-kids font-bold text-lg shadow-sm"
+                      />
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              <!-- Messaggio di errore se risposta errata -->
+              ${
+                rs.errorMsg
+                  ? `
+                <div class="p-3 rounded-xl bg-rose-100 border-2 border-rose-400 text-rose-900 font-bold text-sm sm:text-base flex items-center gap-2">
+                  <span>🤔</span>
+                  <span>${escapeHtml(rs.errorMsg)}</span>
+                </div>
+              `
+                  : ''
+              }
+
+              <!-- Sezione Indizi Guidati -->
+              <div class="pt-2 border-t border-amber-500/30">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  ${
+                    !rs.hint1Used
+                      ? `
+                    <button
+                      type="button"
+                      onclick="unlockHint1()"
+                      class="px-4 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 border-2 border-amber-500 text-amber-950 font-kids font-bold text-sm sm:text-base transition flex items-center gap-1.5 shadow-sm"
+                    >
+                      💡 Chiedi Indizio 1 <span class="text-xs bg-amber-900/15 px-2 py-0.5 rounded-full">-2 punti</span>
+                    </button>
+                  `
+                      : ''
+                  }
+
+                  ${
+                    rs.hint1Used && !rs.hint2Used
+                      ? `
+                    <button
+                      type="button"
+                      onclick="unlockHint2()"
+                      class="px-4 py-2 rounded-xl bg-orange-200 hover:bg-orange-300 border-2 border-orange-500 text-orange-950 font-kids font-bold text-sm sm:text-base transition flex items-center gap-1.5 shadow-sm"
+                    >
+                      🔍 Chiedi Indizio 2 <span class="text-xs bg-orange-900/15 px-2 py-0.5 rounded-full">-3 punti</span>
+                    </button>
+                  `
+                      : ''
+                  }
+                </div>
+
+                <!-- Box Indizi Sbloccati -->
+                <div class="space-y-2 mt-2.5">
+                  ${
+                    rs.hint1Used
+                      ? `
+                    <div class="p-3 rounded-xl bg-amber-100/90 border border-amber-400 text-stone-800 text-sm sm:text-base animate-pop">
+                      <span class="font-bold text-amber-900">💡 Indizio 1 (-2 pt):</span> ${escapeHtml(room.hint1)}
+                    </div>
+                  `
+                      : ''
+                  }
+                  ${
+                    rs.hint2Used
+                      ? `
+                    <div class="p-3 rounded-xl bg-orange-100/90 border border-orange-400 text-stone-800 text-sm sm:text-base animate-pop">
+                      <span class="font-bold text-orange-900">🔍 Indizio 2 (-3 pt):</span> ${escapeHtml(activeHint2)}
+                    </div>
+                  `
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <!-- Pulsante Conferma -->
+              <div class="flex justify-center pt-1">
+                <button
+                  type="submit"
+                  class="btn-emerald font-kids font-bold px-8 py-3 sm:px-10 sm:py-3.5 rounded-2xl text-lg sm:text-xl flex items-center gap-2"
+                >
+                  <span>✅</span> Conferma Risposta
+                </button>
+              </div>
+            </form>
+          </div>
+        `;
+      } else if (state.roomStep === 4) {
+        // STEP 4: Celebrazione stanza completata e lettera sbloccata!
+        const unlockedLettersSoFar = ROOMS.slice(0, state.roomIndex + 1)
+          .map((r) => r.letter)
+          .join(' - ');
+
+        centerContent = `
+          <div id="room-active-card" class="parchment-card w-full max-w-3xl rounded-3xl p-6 sm:p-8 text-center animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-200 border border-emerald-500 text-emerald-950 font-bold text-sm mb-3">
+              <span>🎉</span> Stanza Aperta! +${rs.pointsEarned} punti guadagnati
+            </div>
+
+            <h2 class="font-title text-xl sm:text-2xl font-black text-amber-950 mb-3">
+              Tesoro di Saggezza Sbloccato
+            </h2>
+
+            <div class="p-4 rounded-2xl bg-white/95 border-2 border-emerald-400 text-base sm:text-lg leading-relaxed font-semibold text-stone-900 mb-5 shadow-inner">
+              ${room.renderVerse(rs.inputs, true, state.bibleEdition)}
+            </div>
+
+            <!-- Lettera Sbloccata Animata -->
+            <div class="flex flex-col items-center justify-center my-4">
+              <div class="text-xs sm:text-sm uppercase tracking-wider font-bold text-amber-900 mb-2">
+                ${escapeHtml(room.letterPos)}
+              </div>
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 border-4 border-white shadow-[0_0_30px_rgba(245,158,11,0.85)] flex items-center justify-center font-kids font-black text-5xl sm:text-6xl text-slate-950 animate-letter">
+                ${room.letter}
+              </div>
+              <div class="mt-3 px-4 py-1.5 rounded-xl bg-amber-900/10 text-amber-950 font-kids font-bold text-sm sm:text-base">
+                Lettere raccolte finora: <span class="tracking-widest text-amber-800">${unlockedLettersSoFar}</span>
+              </div>
+            </div>
+
+            <div class="mt-5 flex justify-center">
+              <button
+                onclick="goNextRoom()"
+                class="btn-gold font-kids font-bold px-7 py-3.5 rounded-2xl text-lg sm:text-xl flex items-center gap-2"
+              >
+                ${
+                  state.roomIndex < ROOMS.length - 1
+                    ? `Vai alla Stanza ${state.roomIndex + 2} ➔`
+                    : `Vai all'Ultima Porta del Palazzo 🚪✨`
+                }
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+          <!-- Sfondo della Stanza a schermo intero (nitido e ben visibile durante l'osservazione) -->
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ${isObservingRoom ? 'scale-100' : 'scale-105'}"
+            style="background-image: url('${room.bg}')"
+          ></div>
+          <img src="${room.bg}" alt="" class="hidden" aria-hidden="true" />
+          <!-- Leggera vignettatura per contrasto ottimale (ridotta durante i primi 6s) -->
+          <div class="absolute inset-0 transition-opacity duration-700 ${
+            isObservingRoom
+              ? 'bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950/45'
+              : 'bg-gradient-to-b from-slate-950/55 via-slate-950/35 to-slate-950/75'
+          } pointer-events-none"></div>
+
+          <!-- Area Centrale -->
+          <div class="relative z-10 flex-1 flex flex-col items-center justify-center p-3 sm:p-6">
+            ${
+              state.timerPaused
+                ? `
+              <div class="royal-glass rounded-3xl p-8 text-center max-w-md animate-pop">
+                <div class="text-5xl mb-3">⏸️</div>
+                <h2 class="font-title text-2xl font-bold text-amber-300 mb-2">Gioco in Pausa</h2>
+                <p class="text-amber-100/90 mb-6">Il tempo è fermo. Quando siete pronti per continuare l'avventura nel Palazzo, premete il pulsante!</p>
+                <button onclick="togglePauseTimer()" class="btn-gold font-kids font-bold px-8 py-3 rounded-2xl text-lg">
+                  Riprendi Avventura ▶
+                </button>
+              </div>
+            `
+                : isObservingRoom
+                ? ''
+                : centerContent
+            }
+          </div>
+
+          <!-- Barra Inferiore: durante i 10s mostra l'indicatore discreto; dopo mostra i pulsanti di navigazione -->
+          ${
+            isObservingRoom
+              ? `
+            <div class="relative z-20 w-full px-4 py-4 flex justify-end sm:justify-center pointer-events-none">
+              <div class="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-amber-400/50 shadow-xl animate-pop">
+                <span class="text-amber-300 text-base animate-pulse">👀</span>
+                <span class="font-kids font-semibold text-sm sm:text-base text-amber-100">
+                  Osserva la stanza... <span id="room-reveal-seconds" class="font-mono font-bold text-amber-300">${state.roomRevealCountdown}s</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="skipRoomRevealDelay()"
+                  class="ml-1 px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-200 font-kids font-bold text-xs sm:text-sm transition"
+                >
+                  Mostra subito ➔
+                </button>
+              </div>
+            </div>
+          `
+              : `
+            <div class="relative z-20 w-full bg-slate-950/90 backdrop-blur-md border-t border-amber-500/40 px-4 py-3 animate-pop">
+              <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+                <button
+                  onclick="goRoomStepPrev()"
+                  class="btn-wood font-kids font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-1.5"
+                >
+                  <span>⬅</span> Indietro
+                </button>
+
+                <!-- Stepper visivo delle 4 fasi della stanza -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                  ${stepLabels
+                    .map((s) => {
+                      const isCurrent = state.roomStep === s.num;
+                      const isAccessible = s.num <= 3 || rs.solved;
+                      return `
+                        <button
+                          type="button"
+                          ${!isAccessible ? 'disabled' : ''}
+                          onclick="if(${isAccessible}) { sound.playClick(); state.roomStep = ${s.num}; render(); }"
+                          class="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-kids font-bold transition ${
+                            isCurrent
+                              ? 'bg-amber-400 text-slate-950 shadow-md scale-105'
+                              : isAccessible
+                              ? 'bg-slate-800 text-amber-200 hover:bg-slate-700 border border-amber-500/30'
+                              : 'bg-slate-900/60 text-slate-600 cursor-not-allowed'
+                          }"
+                        >
+                          <span class="sm:hidden">${s.num}</span>
+                          <span class="hidden sm:inline">${s.label}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+
+                <button
+                  onclick="goRoomStepNext()"
+                  ${state.roomStep >= (rs.solved ? 4 : 3) ? 'disabled' : ''}
+                  class="btn-gold font-kids font-bold px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-1.5"
+                >
+                  Avanti <span>➔</span>
+                </button>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function renderFinal1() {
+      const isObservingFinal1 = state.final1Step === 1 && state.roomRevealCountdown > 0 && !state.timerPaused;
+      return `
+        <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ${isObservingFinal1 ? 'scale-100' : 'scale-105'}"
+            style="background-image: url('${FINAL_1_BG}')"
+          ></div>
+          <div class="absolute inset-0 transition-opacity duration-700 ${
+            isObservingFinal1
+              ? 'bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950/45'
+              : 'bg-gradient-to-b from-slate-950/55 via-slate-950/40 to-slate-950/75'
+          } pointer-events-none"></div>
+
+          <div class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+            ${
+              isObservingFinal1
+                ? ''
+                : state.final1Step === 1
+                ? `
+              <div id="final1-card" class="parchment-card w-full max-w-3xl rounded-3xl p-6 sm:p-9 text-center animate-pop">
+                <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-900/15 text-amber-950 font-bold text-sm mb-3">
+                  <span>🚪</span> L'Ultima Porta del Palazzo
+                </div>
+                <p class="text-lg sm:text-2xl leading-relaxed font-semibold text-stone-800 mb-6">
+                  Avete esplorato le torri, salito i piani e cercato nelle stanze. Ora mettete insieme le 8 lettere che avete trovato lungo il cammino e scrivete qui sotto la parola segreta per aprire l'ultima porta.
+                </p>
+
+                <button
+                  onclick="goFinal1Next()"
+                  class="btn-gold font-kids font-bold px-8 py-3.5 rounded-2xl text-lg sm:text-xl"
+                >
+                  Inserisci la Parola Segreta 🔑
+                </button>
+              </div>
+            `
+                : `
+              <div id="final1-card" class="parchment-card w-full max-w-2xl rounded-3xl p-6 sm:p-9 text-center animate-pop">
+                <div class="text-4xl sm:text-5xl mb-2">🔐</div>
+                <h2 class="font-title text-2xl sm:text-3xl font-black text-amber-950 mb-2">
+                  Il Sigillo dell'Ultima Porta
+                </h2>
+                <p class="text-sm sm:text-base font-semibold text-stone-700 mb-5">
+                  Riunite le 8 lettere raccolte nelle stanze per sbloccare il portone:
+                </p>
+
+                <form onsubmit="event.preventDefault(); verifySecretCode();" class="space-y-4">
+                  <input
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    value="${escapeHtml(state.secretInput)}"
+                    oninput="state.secretInput = this.value; state.secretError = false;"
+                    placeholder="Inserisci la parola segreta"
+                    class="w-full max-w-md mx-auto block px-5 py-3.5 rounded-2xl bg-white border-3 border-amber-500 focus:border-amber-700 focus:ring-4 focus:ring-amber-300 outline-none text-center font-kids font-black text-2xl sm:text-3xl uppercase tracking-widest text-amber-950 shadow-inner"
+                  />
+
+                  ${
+                    state.secretError
+                      ? `
+                    <div class="p-3.5 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-900 font-bold text-sm sm:text-base animate-pop">
+                      Non è ancora la parola giusta! Controllate bene le 8 lettere che avete annotato sulla vostra scheda, mettetele in ordine e riprovate!
+                    </div>
+                  `
+                      : ''
+                  }
+
+                  <button
+                    type="submit"
+                    class="btn-emerald font-kids font-bold px-9 py-3.5 rounded-2xl text-lg sm:text-xl inline-flex items-center gap-2"
+                  >
+                    <span>🗝️</span> Apri la porta
+                  </button>
+                </form>
+              </div>
+            `
+            }
+          </div>
+
+          <!-- Barra Navigazione Finale 1 -->
+          ${
+            isObservingFinal1
+              ? `
+            <div class="relative z-20 w-full px-4 py-4 flex justify-end sm:justify-center pointer-events-none">
+              <div class="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-amber-400/50 shadow-xl animate-pop">
+                <span class="text-amber-300 text-base animate-pulse">👀</span>
+                <span class="font-kids font-semibold text-sm sm:text-base text-amber-100">
+                  Osserva la porta finale... <span id="room-reveal-seconds" class="font-mono font-bold text-amber-300">${state.roomRevealCountdown}s</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="skipRoomRevealDelay()"
+                  class="ml-1 px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-200 font-kids font-bold text-xs sm:text-sm transition"
+                >
+                  Mostra subito ➔
+                </button>
+              </div>
+            </div>
+          `
+              : `
+            <div class="relative z-20 w-full bg-slate-950/90 backdrop-blur-md border-t border-amber-500/40 px-4 py-3 animate-pop">
+              <div class="max-w-4xl mx-auto flex items-center justify-between">
+                <button
+                  onclick="goFinal1Prev()"
+                  class="btn-wood font-kids font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2"
+                >
+                  <span>⬅</span> Indietro
+                </button>
+
+                <div class="text-amber-200 font-kids font-bold text-sm">
+                  Passaggio ${state.final1Step} di 2
+                </div>
+
+                <button
+                  onclick="goFinal1Next()"
+                  ${state.final1Step === 2 ? 'disabled' : ''}
+                  class="btn-gold font-kids font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2"
+                >
+                  Avanti <span>➔</span>
+                </button>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function renderFinal2() {
+      const isObservingFinal2 = state.final2Step === 1 && state.roomRevealCountdown > 0 && !state.timerPaused;
+      let stepHtml = '';
+
+      if (state.final2Step === 1) {
+        stepHtml = `
+          <div class="parchment-card w-full max-w-3xl rounded-3xl p-6 sm:p-9 text-center animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-300 border border-amber-600 text-amber-950 font-bold text-sm mb-3">
+              <span>🌈</span> Codice Sbloccato: ALLEANZA!
+            </div>
+            <p class="text-lg sm:text-2xl leading-relaxed font-semibold text-stone-800 mb-6">
+              Bravissimi! Avete riunito tutte le lettere e aperto l'ultima porta del Palazzo delle 73 Torri. Sopra l'Ala Antica e l'Ala Nuova compare un grande arcobaleno che unisce tutto il palazzo.
+            </p>
+            <button onclick="goFinal2Next()" class="btn-gold font-kids font-bold px-7 py-3 rounded-2xl text-lg">
+              Leggi il Brano Conclusivo 📜
+            </button>
+          </div>
+        `;
+      } else if (state.final2Step === 2) {
+        const genesisVerse =
+          state.bibleEdition === 'SAN_PAOLO'
+            ? '«…Io pongo il mio arco nelle nubi, ed esso sarà un segno di alleanza fra me e la terra.»'
+            : "«Pongo il mio arco sulle nubi ed esso sarà il segno dell'alleanza tra me e la terra.»";
+        stepHtml = `
+          <div class="parchment-card w-full max-w-3xl rounded-3xl p-6 sm:p-9 text-center animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sky-200 border border-sky-500 text-sky-950 font-bold text-sm mb-3">
+              <span>📖</span> Genesi 9,13
+            </div>
+            <blockquote class="font-title text-xl sm:text-3xl font-bold text-amber-950 leading-relaxed my-4 p-5 rounded-2xl bg-white/90 border-2 border-amber-400 shadow-inner">
+              ${genesisVerse}
+            </blockquote>
+            <button onclick="goFinal2Next()" class="btn-gold font-kids font-bold px-7 py-3 rounded-2xl text-lg mt-2">
+              Domanda per la Classe 💬
+            </button>
+          </div>
+        `;
+      } else if (state.final2Step === 3) {
+        stepHtml = `
+          <div class="parchment-card w-full max-w-3xl rounded-3xl p-6 sm:p-9 text-center animate-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-purple-200 border border-purple-500 text-purple-950 font-bold text-sm mb-3">
+              <span>🗣️</span> Parliamone insieme in classe
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl leading-relaxed font-kids font-bold text-stone-900 my-4">
+              Che cosa significa fare "alleanza" tra compagni quando lavorate in squadra o quando fate pace dopo aver litigato?
+            </p>
+            <button onclick="goFinal2Next()" class="btn-emerald font-kids font-bold px-8 py-3.5 rounded-2xl text-lg sm:text-xl mt-3">
+              Celebra la Vittoria! 🎉
+            </button>
+          </div>
+        `;
+      } else {
+        // Step 4: Schermata con scritto FINE!, coriandoli ed effetti sonori
+        const finalScore = getTotalScore();
+        stepHtml = `
+          <div class="royal-glass w-full max-w-3xl rounded-3xl p-6 sm:p-10 text-center animate-pop border-4 border-amber-300">
+            <div class="text-5xl sm:text-6xl mb-2 animate-bounce">🏆🌈🏰</div>
+            <h1 class="font-title text-5xl sm:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 drop-shadow-[0_4px_12px_rgba(251,191,36,0.6)] my-2">
+              FINE!
+            </h1>
+            <p class="font-kids text-xl sm:text-2xl font-bold text-amber-100 mb-6">
+              Complimenti, Custodi delle Chiavi! Avete completato l'avventura nel Palazzo delle 73 Torri!
+            </p>
+
+            <!-- Riepilogo Punteggio e Tempo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-7">
+              <div class="p-4 rounded-2xl bg-amber-500/20 border-2 border-amber-400">
+                <div class="text-xs uppercase tracking-wider text-amber-200 font-bold">Punteggio Finale</div>
+                <div class="font-kids text-3xl sm:text-4xl font-black text-amber-300 mt-1">
+                  ⭐ ${finalScore} / 80
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-500/20 border-2 border-sky-400">
+                <div class="text-xs uppercase tracking-wider text-sky-200 font-bold">Tempo Impiegato</div>
+                <div class="font-mono text-3xl sm:text-4xl font-black text-sky-300 mt-1">
+                  ⏳ ${formatTime(state.elapsedSeconds)}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button
+                onclick="sound.playGrandVictory(); startConfetti();"
+                class="btn-gold font-kids font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2"
+              >
+                🎊 Festa & Coriandoli
+              </button>
+              <button
+                onclick="restartGame()"
+                class="btn-wood font-kids font-bold px-6 py-3 rounded-2xl text-base sm:text-lg flex items-center gap-2"
+              >
+                🔄 Rigioca dall'inizio
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative flex-1 w-full flex flex-col justify-between bg-slate-950 overflow-hidden">
+          <div
+            class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ${isObservingFinal2 ? 'scale-100' : 'scale-105'}"
+            style="background-image: url('${FINAL_2_BG}')"
+          ></div>
+          <div class="absolute inset-0 transition-opacity duration-700 ${
+            isObservingFinal2
+              ? 'bg-gradient-to-b from-slate-950/20 via-transparent to-slate-950/45'
+              : 'bg-gradient-to-b from-slate-950/45 via-slate-950/30 to-slate-950/70'
+          } pointer-events-none"></div>
+
+          <div class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+            ${isObservingFinal2 ? '' : stepHtml}
+          </div>
+
+          <!-- Barra Navigazione Finale 2 -->
+          ${
+            isObservingFinal2
+              ? `
+            <div class="relative z-20 w-full px-4 py-4 flex justify-end sm:justify-center pointer-events-none">
+              <div class="pointer-events-auto inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/80 backdrop-blur-md border border-amber-400/50 shadow-xl animate-pop">
+                <span class="text-amber-300 text-base animate-pulse">👀</span>
+                <span class="font-kids font-semibold text-sm sm:text-base text-amber-100">
+                  Osserva il Palazzo... <span id="room-reveal-seconds" class="font-mono font-bold text-amber-300">${state.roomRevealCountdown}s</span>
+                </span>
+                <button
+                  type="button"
+                  onclick="skipRoomRevealDelay()"
+                  class="ml-1 px-3 py-1 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/50 text-amber-200 font-kids font-bold text-xs sm:text-sm transition"
+                >
+                  Mostra subito ➔
+                </button>
+              </div>
+            </div>
+          `
+              : `
+            <div class="relative z-20 w-full bg-slate-950/90 backdrop-blur-md border-t border-amber-500/40 px-4 py-3 animate-pop">
+              <div class="max-w-4xl mx-auto flex items-center justify-between">
+                <button
+                  onclick="goFinal2Prev()"
+                  class="btn-wood font-kids font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2"
+                >
+                  <span>⬅</span> Indietro
+                </button>
+
+                <div class="flex items-center gap-2">
+                  ${[1, 2, 3, 4]
+                    .map(
+                      (n) => `
+                    <button
+                      onclick="sound.playClick(); clearRoomRevealDelay(); if(${n}===4){sound.playGrandVictory(); startConfetti();} else {stopConfetti();} state.final2Step=${n}; render();"
+                      class="w-8 h-8 rounded-xl font-kids font-bold text-sm transition ${
+                        state.final2Step === n
+                          ? 'bg-amber-400 text-slate-950 shadow'
+                          : 'bg-slate-800 text-amber-200 hover:bg-slate-700'
+                      }"
+                    >
+                      ${n}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <button
+                  onclick="goFinal2Next()"
+                  ${state.final2Step === 4 ? 'disabled' : ''}
+                  class="btn-gold font-kids font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2"
+                >
+                  Avanti <span>➔</span>
+                </button>
+              </div>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 9. RENDER PRINCIPALE
+     * =========================================================================
+     */
+    function render() {
+      const app = document.getElementById('app');
+      if (!app) return;
+
+      let mainScreen = '';
+      if (state.phase === 'INTRO') {
+        mainScreen = renderIntro();
+      } else if (state.phase === 'TRANSLATION_SELECT') {
+        mainScreen = renderTranslationSelect();
+      } else if (state.phase === 'ROOMS') {
+        mainScreen = renderRoom();
+      } else if (state.phase === 'FINAL_1') {
+        mainScreen = renderFinal1();
+      } else if (state.phase === 'FINAL_2') {
+        mainScreen = renderFinal2();
+      }
+
+      app.innerHTML = `
+        ${renderHUD()}
+        ${mainScreen}
+      `;
+      syncBgMusicWithIntroVideo();
+    }
+
+    // Avvio iniziale al caricamento della finestra
+    window.onload = function () {
+      // Precarica gli sfondi delle stanze e dei finali per evitare ritardi o mancata visualizzazione
+      ROOMS.forEach((r) => {
+        const img = new Image();
+        img.src = r.bg;
+      });
+      [FINAL_1_BG, FINAL_2_BG].forEach((url) => {
+        const img = new Image();
+        img.src = url;
+      });
+
+      render();
+      syncMusicCornerButton();
+      updateFullscreenButtonUI();
+    };
+  </script>
+</body>
+</html>
